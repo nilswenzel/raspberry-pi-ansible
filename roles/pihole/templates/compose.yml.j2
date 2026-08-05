@@ -1,0 +1,16 @@
+services:
+  pihole:
+    container_name: {{ pihole_container_name }}
+    image: {{ pihole_image }}:{{ pihole_image_tag }}
+    hostname: pihole
+    env_file:
+      - .env
+    volumes:
+      - "{{ pihole_etc_pihole_dir }}:/etc/pihole"
+    ports:
+      - "{{ pihole_dns_port }}:53/tcp"
+      - "{{ pihole_dns_port }}:53/udp"
+      - "{{ pihole_webport }}:80/tcp"
+    cap_add:
+      - SYS_NICE
+    restart: unless-stopped

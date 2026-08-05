@@ -1,0 +1,24 @@
+---
+ansible_user: pi
+ansible_password: "{{ vault_ansible_password }}"
+ansible_become_pass: "{{ vault_ansible_become_pass }}"
+
+crypto_portfolio_repo_url: "https://{{ vault_crypto_portfolio_github_token }}@github.com/nilswenzel/crypto-portfolio-python.git"
+crypto_portfolio_dest: "/opt/crypto_portfolio"
+crypto_portfolio_compose_dir: "{{ crypto_portfolio_dest }}/docker"
+crypto_portfolio_services:
+  - name: nils
+    DEBUG: true
+    GITHUB_TOKEN: "{{ vault_crypto_portfolio_github_token }}"
+    MAIL_SENDER: "nils.wenzel01@gmail.com"
+    MAIL_RECEIVER: "tiagomaya123@gmail.com"
+    MAIL_GOOGLE_KEY: "{{ vault_crypto_portfolio_mail_google_key }}"
+    PATH_TO_DATA: "./data/cryptocurrency_data.csv"
+  - name: papa
+    GITHUB_TOKEN: "{{ vault_crypto_portfolio_github_token }}"
+    MAIL_SENDER: "nils.wenzel01@gmail.com"
+    MAIL_RECEIVER: "iwenzel@outlook.de"
+    MAIL_GOOGLE_KEY: "{{ vault_crypto_portfolio_mail_google_key }}"
+    PATH_TO_DATA: "./data/cryptocurrency_data_papa.csv"
+
+pihole_webpassword: "{{ vault_pihole_webpassword }}"

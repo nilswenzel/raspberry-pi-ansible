@@ -1,0 +1,5 @@
+---
+dependencies:
+  - role: docker
+    docker_users:
+      - "{{ ansible_user }}"

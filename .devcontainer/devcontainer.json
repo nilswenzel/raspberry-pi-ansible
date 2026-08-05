@@ -1,0 +1,7 @@
+{
+    "name": "raspberry-pi-ansible-devcontainer",
+    "build": {
+        "context": "..",
+        "dockerfile": "Dockerfile"
+    }
+}

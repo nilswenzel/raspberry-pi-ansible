@@ -1,0 +1,16 @@
+---
+pihole_base_dir: /opt/pihole
+pihole_timezone: "Europe/Berlin"
+pihole_webpassword: ""
+
+# network settings
+pihole_dns_port: 53
+pihole_webport: 8080
+
+# docker
+pihole_image: "pihole/pihole"
+pihole_image_tag: "latest"
+pihole_container_name: "pihole"
+
+# persistent data
+pihole_etc_pihole_dir: "{{ pihole_base_dir }}/etc-pihole"

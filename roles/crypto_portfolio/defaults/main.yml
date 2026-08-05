@@ -1,0 +1,8 @@
+---
+crypto_portfolio_repo_url: ""
+crypto_portfolio_repo_version: "main"
+crypto_portfolio_dest: ""
+crypto_portfolio_compose_dir: ""
+crypto_portfolio_compose_file: "compose.yml"
+
+crypto_portfolio_services: []

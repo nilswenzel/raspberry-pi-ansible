@@ -1,0 +1,27 @@
+---
+- name: Ensure base directory and subdirectories exist
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+  loop:
+    - "{{ pihole_base_dir }}"
+    - "{{ pihole_etc_pihole_dir }}"
+
+- name: Generate .env file
+  ansible.builtin.template:
+    src: env.j2
+    dest: "{{ pihole_base_dir }}/.env"
+    mode: "0600"
+
+- name: Generate compose.yml
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ pihole_base_dir }}/compose.yml"
+    mode: "0644"
+
+- name: Start/update containers
+  community.docker.docker_compose_v2:
+    project_src: "{{ pihole_base_dir }}"
+    state: present
+    recreate: auto

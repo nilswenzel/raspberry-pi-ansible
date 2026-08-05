@@ -1,0 +1,42 @@
+---
+- name: Ensure git is installed
+  ansible.builtin.package:
+    name: git
+    state: present
+
+- name: Create destination directory for the application
+  ansible.builtin.file:
+    path: "{{ crypto_portfolio_dest }}"
+    state: directory
+    mode: "0755"
+
+- name: Clone repository
+  ansible.builtin.git:
+    repo: "{{ crypto_portfolio_repo_url }}"
+    dest: "{{ crypto_portfolio_dest }}"
+    version: "{{ crypto_portfolio_repo_version }}"
+    force: true
+  no_log: true
+
+- name: Ensure env directory exists
+  ansible.builtin.file:
+    path: "{{ crypto_portfolio_compose_dir }}/env"
+    state: directory
+    mode: "0700"
+
+- name: Generate environment files for each service
+  ansible.builtin.template:
+    src: service.env.j2
+    dest: "{{ crypto_portfolio_compose_dir }}/env/{{ item.name }}.env"
+    mode: "0600"
+  loop: "{{ crypto_portfolio_services }}"
+  no_log: true
+
+- name: Start/update containers
+  community.docker.docker_compose_v2:
+    project_src: "{{ crypto_portfolio_compose_dir }}"
+    files:
+      - "{{ crypto_portfolio_compose_file }}"
+    state: present
+    pull: never
+    recreate: auto

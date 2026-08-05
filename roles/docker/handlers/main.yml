@@ -1,0 +1,10 @@
+---
+- name: Restart docker
+  ansible.builtin.service:
+    name: docker
+    state: restarted
+
+- name: Reboot for docker group
+  ansible.builtin.reboot:
+    msg: "Rebooting to apply docker group changes"
+    pre_reboot_delay: 5

@@ -1,0 +1,7 @@
+---
+- name: Setup Raspberry Pi
+  hosts: all
+  become: true
+  roles:
+    - crypto_portfolio
+    - pihole
