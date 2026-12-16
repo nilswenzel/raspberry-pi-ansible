@@ -39,4 +39,7 @@
       - "{{ crypto_portfolio_compose_file }}"
     state: present
     pull: never
+    # the code is baked into the image: rebuild on every run so new commits are picked up
+    # (unchanged layers come from the build cache; containers are only recreated if the image changed)
+    build: always
     recreate: auto
