@@ -1,0 +1,4 @@
+# Vault-Passwort (siehe ansible.cfg), niemals committen
+vault_pass.txt
+
+.DS_Store
